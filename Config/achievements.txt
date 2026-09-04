@@ -1,0 +1,6 @@
+# Optional highlights. Use a title, a description, then --- before the next item.
+Project outcome or milestone
+Replace this with a concise result, impact, recognition, or measurable improvement.
+---
+Craft or community achievement
+Add a second highlight that helps visitors understand the value of your work.

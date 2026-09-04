@@ -27,6 +27,45 @@ Only rename files or folders after you are comfortable updating every link that 
 
 The `About` section is the easiest section to keep because it is already powered by profile and resume-style text files in `Config/`.
 
+## Homepage Sections
+
+The Portfolio page can contain two visual groups:
+
+- `Client Websites` is optional and reads `Config/client-websites.txt`.
+- `Portfolio Works` reads the project folders listed in `Config/projects.txt`.
+
+Both use the same square thumbnail component and resize setting. Delete the content of `Config/client-websites.txt` to hide that entire section.
+
+Edit the visible headings and descriptions in `index.html`. Edit the divider without touching JavaScript by changing these variables near the top of `CSS/indexstyle.css`:
+
+```css
+--portfolio-divider-color: var(--accent);
+--portfolio-divider-thickness: 2px;
+--portfolio-divider-spacing: 24px;
+```
+
+### Client Website Format
+
+Use six fields separated by `---`:
+
+```txt
+Website name
+---
+Client Website
+---
+One-sentence context
+---
+https://client.example/
+---
+Resources/client-websites/client-name/thumbnail.jpg
+---
+Web Design, Development
+```
+
+### Selected Work
+
+Put exact project folder names in `Config/selected-work.txt`, one per line. Those projects appear first in that order and receive a `Selected` marker. Every remaining project follows in the order from `Config/projects.txt`.
+
 ## Projects
 
 To add a portfolio project:
@@ -38,6 +77,7 @@ To add a portfolio project:
    - `media.txt`
    - `stats.txt`
    - `categories.txt`
+   - `card.txt`
 4. Copy an existing project HTML page, rename it, and put that filename in `description.txt`.
 5. Add the folder name to `Config/projects.txt`.
 
@@ -74,6 +114,17 @@ Tools: Figma, Photoshop
 ### `categories.txt`
 
 Use category slugs, one per line. Category labels and order live in `Config/categories.txt`.
+
+### `card.txt`
+
+Use a short type label on the first line and one sentence of context below it:
+
+```txt
+Case Study
+A concise explanation that helps someone scan the grid quickly.
+```
+
+The card still works when this optional file is missing; it falls back to the project category and description.
 
 ## Photography
 
@@ -155,6 +206,16 @@ The sitemap page is `sitemap.html`; it reads the same project, photography, and 
 The About/Profile section is where visitors learn who is behind the work. Use it for your bio, tools, skills, education, experience, certificates, or activities.
 
 Profile, summary, skills, software, and work/education content live in `Config/*.txt` files.
+
+Optional key achievements live in `Config/achievements.txt`. Each item has a title and description separated from the next item by `---`:
+
+```txt
+Achievement title
+A public-safe result, milestone, recognition, or measurable outcome.
+---
+```
+
+Leave the file empty to hide the Key Achievements section.
 
 ## Search And AI Discoverability
 

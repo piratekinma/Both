@@ -1,0 +1,13 @@
+# Optional client websites. Delete this example block to hide the section.
+# Format: title, kind, summary, live URL, thumbnail, tags. Separate each field with ---.
+Example Client Website
+---
+Client Website
+---
+Replace this sentence with what you designed, built, or improved for the client.
+---
+https://example.com/
+---
+Projects/Example Project/project-cover.svg
+---
+Web Design, Development

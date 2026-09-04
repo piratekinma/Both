@@ -1,0 +1,2 @@
+Case Study
+A starter project showing the portfolio structure and editable project details.

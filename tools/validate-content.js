@@ -162,10 +162,56 @@ function checkArticles() {
   });
 }
 
+function delimitedFields(relPath) {
+  const fields = read(relPath)
+    .replace(/\r\n/g, "\n")
+    .split(/\n---\n/)
+    .map(part => part.split("\n").map(line => line.trim()).filter(line => line && !line.startsWith("#")).join(" "));
+
+  while (fields.at(-1) === "") fields.pop();
+  return fields;
+}
+
+function checkHomepageSections() {
+  const clientPath = "Config/client-websites.txt";
+  if (exists(clientPath)) {
+    const fields = delimitedFields(clientPath);
+    if (fields.length % 6 !== 0) errors.push(`${clientPath} must use 6 fields per website, separated by ---`);
+    for (let index = 0; index + 5 < fields.length; index += 6) {
+      if (!fields[index]) errors.push(`${clientPath} website ${index / 6 + 1} needs a title`);
+      if (!/^https:\/\/\S+$/i.test(fields[index + 3])) errors.push(`${clientPath} website ${index / 6 + 1} needs an HTTPS live URL`);
+      checkLocalAsset(fields[index + 4], clientPath);
+    }
+  }
+
+  const selectedPath = "Config/selected-work.txt";
+  if (exists(selectedPath) && exists("Config/projects.txt")) {
+    const projects = new Set(lines("Config/projects.txt"));
+    const selected = lines(selectedPath);
+    selected.forEach(folder => {
+      if (!projects.has(folder)) errors.push(`${selectedPath} references a project not listed in Config/projects.txt: ${folder}`);
+    });
+    if (new Set(selected).size !== selected.length) errors.push(`${selectedPath} contains duplicate project names`);
+  }
+
+  const achievementsPath = "Config/achievements.txt";
+  if (exists(achievementsPath)) {
+    const records = read(achievementsPath).replace(/\r\n/g, "\n").split(/\n---\n/)
+      .map(block => block.split("\n").map(line => line.trim()).filter(line => line && !line.startsWith("#")))
+      .filter(record => record.length);
+    records.forEach((record, index) => {
+      if (record.length < 2) errors.push(`${achievementsPath} item ${index + 1} needs a title and description`);
+    });
+  }
+}
+
 function checkConfig() {
   [
     "Config/userinformation.txt",
     "Config/summary.txt",
+    "Config/achievements.txt",
+    "Config/client-websites.txt",
+    "Config/selected-work.txt",
     "Config/software.txt",
     "Config/skills.txt",
     "Config/site.txt"
@@ -176,6 +222,7 @@ checkConfig();
 checkProjects();
 checkPhotography();
 checkArticles();
+checkHomepageSections();
 
 if (warnings.length) {
   console.log("Warnings:");

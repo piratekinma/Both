@@ -12,6 +12,11 @@
   --text: #f2f2f2;
   --muted: #a9a9a9;
   --accent: #edb049;
+  --accent-line: rgba(237, 176, 73, 0.48);
+  /* Edit these values to restyle the divider between homepage sections. */
+  --portfolio-divider-color: var(--accent);
+  --portfolio-divider-thickness: 2px;
+  --portfolio-divider-spacing: 24px;
 }
 
 html::-webkit-scrollbar {
@@ -110,6 +115,48 @@ h2 {
   background: var(--surface);
 }
 
+.client-websites-section {
+  width: 100%;
+  margin: 0;
+  padding: 8px 0 0;
+}
+
+.portfolio-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 14px;
+}
+
+.portfolio-section-heading h2 {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.portfolio-section-heading p {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.portfolio-section-divider {
+  width: 100%;
+  height: var(--portfolio-divider-thickness);
+  margin: var(--portfolio-divider-spacing) 0 16px;
+  border: 0;
+  background: var(--portfolio-divider-color);
+  box-shadow: 0 0 10px var(--accent-line);
+}
+
+.portfolio-works-section {
+  width: 100%;
+}
+
 .portfolio-empty {
   width: min(720px, 100%);
   min-height: 320px;
@@ -167,6 +214,29 @@ h2 {
 
   .bottom-container {
     padding: 12px;
+  }
+
+  .client-websites-section {
+    padding-top: 4px;
+  }
+
+  .portfolio-section-heading {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .portfolio-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .portfolio-section-heading p {
+    margin-top: 5px;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .portfolio-section-divider {
+    margin-top: 18px;
   }
 
   .portfolio-empty {

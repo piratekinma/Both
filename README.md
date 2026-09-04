@@ -55,10 +55,13 @@ The template follows the plain-file idea from [`artofpilgrim/portfolio-template`
 ## What You Get
 
 - A portfolio grid on `index.html`.
+- An optional Client Websites block that uses the same thumbnails as the portfolio grid.
+- A configurable Portfolio Works heading and a prominent, code-editable section divider.
+- Optional Selected markers and ordering for the work you want visitors to see first.
 - A reusable project detail page for each project folder.
 - A Photography tab for event or collection-style photo galleries.
 - An Articles tab for simple writing or process notes.
-- An About page that reads your summary, skills, software, education, and experience from text files.
+- An About page that reads your summary, key achievements, skills, software, education, and experience from text files.
 - Auto, dark, and light theme control.
 - Thumbnail size controls on portfolio and photography grids.
 - An optional region-based e-ink refresh on page load, navigation, and interactive clicks.
@@ -94,7 +97,10 @@ Start with these files in this order. You can ignore the CSS and JavaScript unti
 | Short About paragraph | `Config/summary.txt` |
 | Software and skills | `Config/software.txt` and `Config/skills.txt` |
 | Experience, education, projects, certificates | `Config/productions.txt` |
+| Key achievements | `Config/achievements.txt` |
+| Client websites | `Config/client-websites.txt` |
 | Project order | `Config/projects.txt` |
+| Best-work order and Selected markers | `Config/selected-work.txt` |
 | Article list | `Config/articles.txt` |
 | Quiet update date | `Config/site.txt` |
 | Search and AI metadata | `GEO-CHECKLIST.md` |
@@ -188,6 +194,7 @@ The About page uses these files:
 
 ```txt
 Config/summary.txt          one paragraph about you
+Config/achievements.txt     optional achievement title and description blocks
 Config/software.txt         one software/tool per line
 Config/skills.txt           one skill per line
 Config/productions.txt      experience, education, projects, certificates
@@ -195,6 +202,16 @@ Config/recommendations.txt  optional recommendations
 ```
 
 If you do not have recommendations yet, leave `Config/recommendations.txt` empty.
+
+Each item in `Config/achievements.txt` uses a title and description:
+
+```txt
+Achievement title
+A concise result, recognition, milestone, or measurable improvement.
+---
+```
+
+Leave the file empty to hide Key Achievements completely.
 
 Each card in `Config/productions.txt` uses five parts:
 
@@ -208,6 +225,34 @@ A short description. Add more lines when needed.
 ```
 
 The `---` line starts the next card. Keep every image path on the fourth line of its card. Logos can have different proportions; the site places them inside one consistent image frame. For best results, use a clear square or landscape PNG/JPG with a little breathing room around the mark.
+
+## Add Client Websites
+
+Client websites appear above Portfolio Works and use the same thumbnail component, hover treatment, and resize control as your other work. Open `Config/client-websites.txt` and add one six-part block per website:
+
+```txt
+Website name
+---
+Client Website
+---
+One sentence describing what you designed or built.
+---
+https://client.example/
+---
+Resources/client-websites/client-name/thumbnail.jpg
+---
+Web Design, Development, Brand System
+```
+
+Keep the separators exactly as shown. Use an `https://` URL. The image can be a local screenshot or another image URL. Delete all entry text while keeping the file to hide the Client Websites section.
+
+The heading and description are plain text in `index.html`. The divider is controlled near the top of `CSS/indexstyle.css`:
+
+```css
+--portfolio-divider-color: var(--accent);
+--portfolio-divider-thickness: 2px;
+--portfolio-divider-spacing: 24px;
+```
 
 ## Add A Project
 
@@ -223,7 +268,8 @@ The easiest beginner workflow is copy, rename, edit.
 8. Edit your new folder's `media.txt`.
 9. Edit your new folder's `stats.txt`.
 10. Edit your new folder's `categories.txt`.
-11. Open `Config/projects.txt` and add the exact folder name on its own line.
+11. Edit `card.txt` with a short label and one-line context.
+12. Open `Config/projects.txt` and add the exact folder name on its own line.
 
 ### Project `description.txt`
 
@@ -294,6 +340,28 @@ branding
 ```
 
 Category names and descriptions live in `Config/categories.txt`.
+
+### Project `card.txt`
+
+The first line is a short label. The remaining text is the one-line context shown on hover:
+
+```txt
+Case Study
+A mobile service redesign focused on faster, clearer trip planning.
+```
+
+Good labels include `Case Study`, `Tool`, `Visual Study`, `Website`, and `Experiment`. If `card.txt` is missing, the site creates sensible fallback copy from the project description and categories.
+
+### Choose Selected Work
+
+Open `Config/selected-work.txt` and list the exact project folder names you want first. Their order in this file becomes their order at the beginning of the grid, and each receives a small `Selected` marker.
+
+```txt
+My Strongest Project
+Another Featured Project
+```
+
+Projects not listed here still appear afterward in the order from `Config/projects.txt`. Leave the file empty when you do not want to curate a separate selected group.
 
 ## Add Photography
 
@@ -389,6 +457,7 @@ node tools/validate-content.js
 This checks for common mistakes:
 
 - Missing config files.
+- Invalid or missing starter config for client websites, selected work, or achievements.
 - Missing project `description.txt`, `media.txt`, or `stats.txt`.
 - Broken local image/media references.
 - Incorrect `---` section counts.
@@ -452,7 +521,7 @@ Read `SECURITY-CHECKLIST.md` before publishing. The short version:
 
 ## Credits
 
-This template was adapted from the plain-file workflow of [`artofpilgrim/portfolio-template`](https://github.com/artofpilgrim/portfolio-template), with extra beginner documentation, photography collections, articles, theme controls, a sitemap, discovery metadata, and validation helpers.
+This template was adapted from the plain-file workflow of [`artofpilgrim/portfolio-template`](https://github.com/artofpilgrim/portfolio-template), with extra beginner documentation, client websites, selected-work curation, key achievements, photography collections, articles, theme controls, a sitemap, discovery metadata, and validation helpers.
 
 ## License
 
