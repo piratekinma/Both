@@ -1,9 +1,9 @@
 /Resources/placeholders/profile.svg
-Your Name
-Your Role @ Studio or Company
-Your City, Country
-A short one-line intro about what you make.
-https://github.com/your-username
-https://www.linkedin.com/in/your-username/
-https://www.behance.net/your-username
-your.email@example.com
+Both Sarun
+Filmmaker & Colourist
+Melbourne, Australia
+Exploring the image through cinematography and colour.
+https://github.com/piratekinma
+YOUR-LINKEDIN-URL
+YOUR-PORTFOLIO-LINK
+both.sarun@gmail.com
